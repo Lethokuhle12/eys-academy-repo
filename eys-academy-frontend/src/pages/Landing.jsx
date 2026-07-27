@@ -7,11 +7,11 @@ import {
   FaInstagram, FaWhatsapp, FaFacebook, FaTiktok,
   FaUniversity, FaCreditCard, FaCogs, FaIdCard,
   FaPhone, FaEnvelope, FaMapMarkerAlt, FaHome,
-  FaInfoCircle, FaConciergeBell, FaPhoneSquare, FaUserPlus
+  FaInfoCircle, FaConciergeBell, FaPhoneSquare, FaUserPlus,FaPlay
 } from 'react-icons/fa';
 import { RiAddFill } from 'react-icons/ri';
 
-const Landing = () => {
+const Landing = ({ base, alt }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showMoreGallery, setShowMoreGallery] = useState(false);
   const [activeAccordion, setActiveAccordion] = useState(null);
@@ -48,7 +48,7 @@ const Landing = () => {
     {
       image: 'images/document.jpg',
       title: 'Documents & Registration info:',
-      items: ['Report', 'Proof Of Payment', 'Registration', 'R200 Registration Fee', 'R200 Monthly Fee'],
+      items: ['Report', 'Proof Of Payment', 'Registration', 'R300 Registration Fee', 'R200 Monthly Fee'],
       hasLink: true
     },
     {
@@ -75,8 +75,35 @@ const Landing = () => {
     { title: 'Group Sessions', content: 'Collaborative learning environment with peer support.' },
     { title: 'Weekend Workshops', content: 'Intensive weekend programs for focused learning.' }
   ];
+  const EXTENSIONS = ['jpg','jpeg','png','webp','gif']
+  const VIDEO_EXTENSIONS=['mp4','webm','mov']
 
-  const galleryImages = Array.from({ length: 32 }, (_, i) => `images/IMAGES${i + 1}.jpg`);
+  const GalleryImage = ({ base, alt, className }) => {
+  const [extIndex, setExtIndex] = useState(0);
+
+ 
+  return (
+    <img
+      src={`${base}.${EXTENSIONS[extIndex]}`}
+      alt={alt}
+      className={className}
+      loading="lazy"
+      decoding="async"
+      onError={() => {
+        setExtIndex((prev) => (prev < EXTENSIONS.length - 1 ? prev + 1 : prev));
+      }}
+    />
+  );
+};``
+ 
+
+  const galleryImages = Array.from({ length: 32 }, (_, i) => ({
+      base: `images/IMAGES${i + 1}`,
+    }));
+ 
+    
+  const [extIndex, setExtIndex] =useState(0);
+  
 
   const handleAccordionClick = (index) => {
     setActiveAccordion(activeAccordion === index ? null : index);
@@ -380,10 +407,10 @@ const Landing = () => {
         <div className="container mx-auto px-4">
           <h2 className="text-4xl font-bold text-center mb-12">Our Gallery</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {galleryImages.slice(0, showMoreGallery ? galleryImages.length : 8).map((src, index) => (
+            {galleryImages.slice(0, showMoreGallery ? galleryImages.length : 8).map((img, index) => (
               <div key={index} className="relative group overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300">
-                <img
-                  src={src}
+                <GalleryImage
+                  base={img.base}
                   alt={`Gallery ${index + 1}`}
                   className="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
                 />
